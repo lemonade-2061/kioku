@@ -19,3 +19,4 @@ android/local.properties
 android/.kotlin/
 
 *.tmp
+android/kioku-release.jks
