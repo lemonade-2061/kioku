@@ -1,0 +1,21 @@
+# Rust
+/target/
+
+# 生成物
+/static/pkg/
+/testdata/*.json
+
+# 個人データ・デプロイ用バイナリ（メモの中身が入るので絶対にコミットしない）
+/data/
+/deploy/*.tar
+/deploy/*.db
+/deploy/*.tar.gz
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+
+*.tmp

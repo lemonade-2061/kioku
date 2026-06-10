@@ -1,0 +1,18 @@
+# Quadlet unit: ~/.config/containers/systemd/kioku.container に置く。
+# systemdユーザーセッションが「systemctl --user start kioku」相当を
+# コンテナとして管理してくれる（docker-composeのsystemd版みたいなもの）。
+[Unit]
+Description=kioku CRDT memo sync server
+
+[Container]
+Image=localhost/kioku-server
+ContainerName=kioku
+PublishPort=8765:8765
+Volume=%h/.local/share/kioku-server:/data
+
+[Service]
+Restart=always
+
+[Install]
+# default.target = ユーザーセッション起動時。linger有効ならブート時に上がる
+WantedBy=default.target

@@ -1,0 +1,4 @@
+target/
+android/
+testdata/
+.git/

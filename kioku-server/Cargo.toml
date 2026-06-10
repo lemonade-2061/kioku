@@ -1,0 +1,13 @@
+[package]
+name = "kioku-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+kioku-core = { path = "../kioku-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+axum = "0.7"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+tower-http = { version = "0.6", features = ["fs"] }
+rusqlite = { version = "0.32", features = ["bundled"] }

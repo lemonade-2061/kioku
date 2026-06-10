@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kioku</title>
+<style>
+  :root {
+    --bg: #faf8ef;
+    --panel: #fff;
+    --ink: #4a443e;
+    --accent: #8f7a66;
+    --line: #e5ddd0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  header h1 { font-size: 18px; margin: 0; }
+  header .spacer { flex: 1; }
+  #sync-status { font-size: 12px; color: #999; }
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button:hover { opacity: .9; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #sidebar {
+    width: 260px;
+    border-right: 1px solid var(--line);
+    background: var(--panel);
+    overflow-y: auto;
+  }
+  .note-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .note-item:hover { background: var(--bg); }
+  .note-item.active { background: #f0e9dc; }
+  .note-item .t { font-weight: 600; font-size: 14px; }
+  .note-item .p {
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #editor-pane { flex: 1; display: flex; flex-direction: column; }
+  #title-input {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+    font-size: 17px;
+    font-weight: 600;
+    outline: none;
+    background: transparent;
+  }
+  #body-input {
+    flex: 1;
+    border: 0;
+    resize: none;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    font-family: inherit;
+    outline: none;
+    background: transparent;
+  }
+  #empty {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+  }
+  .hidden { display: none !important; }
+  #del-btn { background: #c0564a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>kioku 記</h1>
+  <button id="new-btn">+ 新規メモ</button>
+  <span class="spacer"></span>
+  <span id="sync-status"></span>
+  <button id="sync-btn">同期</button>
+</header>
+<main>
+  <div id="sidebar"></div>
+  <div id="editor-pane" class="hidden">
+    <input id="title-input" placeholder="タイトル">
+    <textarea id="body-input" placeholder="本文…"></textarea>
+    <div style="padding:8px 16px;border-top:1px solid var(--line);text-align:right">
+      <button id="del-btn">削除</button>
+    </div>
+  </div>
+  <div id="empty">メモを選択するか、新規作成してください</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[package]
+name = "kioku-cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "kioku"
+path = "src/main.rs"
+
+[dependencies]
+kioku-core = { path = "../kioku-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rand = "0.8"
+ureq = { version = "2", features = ["json"] }
