@@ -18,5 +18,11 @@ android/app/build/
 android/local.properties
 android/.kotlin/
 
+# iOS（.xcodeprojとInfo.plistはxcodegenの生成物）
+ios/KiokuKit/.build/
+ios/KiokuKit/.swiftpm/
+ios/Kioku.xcodeproj/
+ios/Kioku/Info.plist
+
 *.tmp
 android/kioku-release.jks

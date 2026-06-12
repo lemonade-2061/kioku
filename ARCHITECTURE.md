@@ -3,16 +3,16 @@
 ## 全体像
 
 ```
-                  ┌──────────────────────┐
-                  │  kioku-server (Axum)  │  Podman/Quadletで常駐
-                  │  SQLite op log        │  POST /api/sync
-                  └──────────┬───────────┘
-            ┌────────────────┼────────────────┐
-   ┌────────┴───────┐ ┌──────┴────────┐ ┌─────┴──────────┐
-   │ kioku CLI      │ │ Web           │ │ Android         │
-   │ (Rust, ureq)   │ │ (Rust→WASM)   │ │ (Kotlin再実装)  │
-   │ oplog.jsonl    │ │ localStorage  │ │ oplog.jsonl     │
-   └────────────────┘ └───────────────┘ └────────────────┘
+                      ┌──────────────────────┐
+                      │  kioku-server (Axum)  │  Podman/Quadletで常駐
+                      │  SQLite op log        │  POST /api/sync
+                      └──────────┬───────────┘
+        ┌──────────────┬────────┴───────┬────────────────┐
+┌───────┴───────┐ ┌────┴─────────┐ ┌────┴───────────┐ ┌──┴─────────────┐
+│ kioku CLI     │ │ Web          │ │ Android        │ │ iOS            │
+│ (Rust, ureq)  │ │ (Rust→WASM)  │ │ (Kotlin再実装) │ │ (Swift再実装)  │
+│ oplog.jsonl   │ │ localStorage │ │ oplog.jsonl    │ │ oplog.jsonl    │
+└───────────────┘ └──────────────┘ └────────────────┘ └────────────────┘
 ```
 
 全クライアントはオフラインファースト。真実は「操作(Op)の追記専用ログ」で、
@@ -71,24 +71,27 @@ DFSは明示スタックで反復実装している。長文は深いparentチ�
 （`diff.rs::splice`）。Myers diffほど最小ではないが、決定的で
 ポータブル、メモ用途には十分。
 
-## 2言語実装の整合性保証
+## 多言語実装の整合性保証
 
-AndroidはJVMなのでRustのkioku-coreをそのまま使えない（NDK+FFIを
-避けるため）。代わりにKotlinでフル再実装し、**Rust実装が生成する
-JSONテストベクタをKotlin側で再生して状態一致を検証**する:
+Android (JVM) と iOS はRustのkioku-coreをそのまま使えない（NDK/FFIを
+避けるため）。代わりにKotlin/Swiftでフル再実装し、**Rust実装が生成する
+JSONテストベクタを各移植側で再生して状態一致を検証**する:
 
 ```
 cargo run -p kioku-core --example gen_vectors -- testdata/crdt_vectors.json
         │  基本ケース + LWW衝突 + 逆順配送 + シャッフル配送フューズ×5
         ▼
-android/app/src/test/resources/crdt_vectors.json
-        │  CrdtConformanceTest が再生 → ノートID/タイトル/本文を完全照合
-        ▼
-   不一致 = どちらかの実装バグ
+android/app/src/test/resources/crdt_vectors.json   → CrdtConformanceTest
+ios/KiokuKit/Tests/.../crdt_vectors.json           → CrdtConformanceTests
+        │  再生 → ノートID/タイトル/本文を完全照合                (Mac: swift test /
+        ▼                                            Linux: test-linux.sh)
+   不一致 = どこかの実装バグ
 ```
 
-挿入順序のタイブレークやUTF-16/コードポイントの扱いなど、
-「両実装で微妙にズレうる箇所」をテストベクタが機械的に塞ぐ。
+挿入順序のタイブレークや文字単位の扱い（KotlinはUTF-16なので
+コードポイント、SwiftはCharacterが書記素クラスタなのでUnicodeスカラを
+明示的に使う）など、「実装間で微妙にズレうる箇所」をテストベクタが
+機械的に塞ぐ。
 
 ## 収束性のテスト
 

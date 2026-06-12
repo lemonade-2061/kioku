@@ -1,0 +1,34 @@
+# XcodeGen spec — run `xcodegen generate` on a Mac to produce
+# Kioku.xcodeproj (the .xcodeproj itself is not checked in).
+name: Kioku
+options:
+  bundleIdPrefix: dev.lemonade
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  KiokuKit:
+    path: KiokuKit
+targets:
+  Kioku:
+    type: application
+    platform: iOS
+    sources:
+      - Kioku
+    dependencies:
+      - package: KiokuKit
+    info:
+      path: Kioku/Info.plist
+      properties:
+        CFBundleDisplayName: kioku 記
+        UILaunchScreen: {}
+        # The sync server is plain HTTP inside a LAN/VPN (see
+        # ARCHITECTURE.md "既知の制約") — ATS would block it otherwise.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSLocalNetworkUsageDescription: LAN内のkioku-serverとメモを同期するために使います
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.lemonade.kioku
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
